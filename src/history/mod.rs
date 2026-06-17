@@ -28,6 +28,9 @@ impl History {
 
     pub fn should_conclude(&self) -> bool {
         if let Some(last) = self.last_message() {
+            if last.role != "assistant" {
+                return false;
+            }
             return last.tool_calls().is_none() || last.tool_calls().unwrap().is_empty();
         }
         false
