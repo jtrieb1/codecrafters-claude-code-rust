@@ -31,6 +31,7 @@ async fn call_api(history: &History) -> Result<Value, Box<dyn std::error::Error>
     let client = Client::with_config(config);
 
     let request = history.to_request();
+    eprintln!("API Request: {}\n", request);
 
     let response: Value = client
         .chat()
@@ -48,6 +49,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     loop {
         let response = call_api(&history).await?;
+        eprintln!("API Response: {}\n", response);
         history.process_response(response["choices"][0]["message"].clone())?;
 
         if history.should_conclude() {

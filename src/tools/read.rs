@@ -9,7 +9,7 @@ impl Tool for ReadTool {
     }
 
     fn description(&self) -> &str {
-        "Reads the contents of a file. Arguments should be a JSON object with a 'path' field specifying the file path."
+        "Reads the contents of a file. Arguments should be a JSON object with a 'file_path' field specifying the file path."
     }
 
     fn json_spec(&self) -> Value {
