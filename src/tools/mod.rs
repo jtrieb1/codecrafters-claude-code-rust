@@ -1,5 +1,6 @@
 use serde_json::Value;
 
+pub mod bash;
 pub mod read;
 pub mod write;
 
@@ -20,6 +21,7 @@ impl ToolRegistry {
             tools: vec![
                 Box::new(read::ReadTool),
                 Box::new(write::WriteTool),
+                Box::new(bash::BashTool),
             ],
         }
     }
