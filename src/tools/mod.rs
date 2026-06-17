@@ -1,6 +1,7 @@
 use serde_json::Value;
 
 pub mod read;
+pub mod write;
 
 pub trait Tool {
     fn name(&self) -> &str;
@@ -18,6 +19,7 @@ impl ToolRegistry {
         ToolRegistry {
             tools: vec![
                 Box::new(read::ReadTool),
+                Box::new(write::WriteTool),
             ],
         }
     }
